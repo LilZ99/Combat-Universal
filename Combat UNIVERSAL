@@ -1,0 +1,1340 @@
+--[[
+╔═══════════════════════════════════════════════════════════════════╗
+║  🇻🇳  FLOW v85 — RỒNG THIÊNG  |  LOADING SCREEN + FULL SCRIPT  🇻🇳 ║
+╚═══════════════════════════════════════════════════════════════════╝
+]]
+
+-----------------------------------------------------------------------
+-- ★ LOADING SCREEN (5 giây)
+-----------------------------------------------------------------------
+local Players    = game:GetService("Players")
+local RS         = game:GetService("RunService")
+local TS         = game:GetService("TweenService")
+local CoreGui    = game:GetService("CoreGui")
+local Teams      = game:GetService("Teams")
+local UIS        = game:GetService("UserInputService")
+local LP         = Players.LocalPlayer
+local Cam        = workspace.CurrentCamera
+
+-- ═══ Xóa loading cũ nếu có ═══
+if CoreGui:FindFirstChild("Flow_Loading") then
+    CoreGui:FindFirstChild("Flow_Loading"):Destroy()
+end
+
+local LoadGui = Instance.new("ScreenGui", CoreGui)
+LoadGui.Name = "Flow_Loading"
+LoadGui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+LoadGui.DisplayOrder = 999
+
+-- ═══ NỀN ĐEN MỜ DẦN ═══
+local BG = Instance.new("Frame", LoadGui)
+BG.Size = UDim2.new(1,0,1,0)
+BG.BackgroundColor3 = Color3.new(0,0,0)
+BG.BorderSizePixel = 0
+BG.BackgroundTransparency = 0
+
+-- ═══ KHUNG TRUNG TÂM ═══
+local Center = Instance.new("Frame", BG)
+Center.Size = UDim2.new(0,360,0,440)
+Center.Position = UDim2.new(0.5,-180,0.5,-220)
+Center.BackgroundColor3 = Color3.fromRGB(12,8,8)
+Center.BorderSizePixel = 0
+Instance.new("UICorner", Center).CornerRadius = UDim.new(0,16)
+local cSt = Instance.new("UIStroke", Center)
+cSt.Color = Color3.fromRGB(218,37,29)
+cSt.Thickness = 2
+cSt.Transparency = 0.3
+
+-- ═══ GRADIENT NỀN ═══
+local cGrad = Instance.new("UIGradient", Center)
+cGrad.Color = ColorSequence.new{
+    ColorSequenceKeypoint.new(0, Color3.fromRGB(20,8,8)),
+    ColorSequenceKeypoint.new(0.5, Color3.fromRGB(12,5,5)),
+    ColorSequenceKeypoint.new(1, Color3.fromRGB(8,3,3)),
+}
+cGrad.Rotation = 160
+
+-- ═══════════════════════════════════════════
+-- ★ ẢNH — THAY https://baonamdinh.vn/file/e7837c02816d130b0181a995d7ad7e96/dataimages/202209/original/images1343950_1.png
+-- ═══════════════════════════════════════════
+--
+-- CÁCH 1: Dùng Roblox Asset ID (upload lên Roblox)
+--   VD: "rbxassetid://123456789"
+--
+-- CÁCH 2: Dùng URL trực tiếp (nếu executor hỗ trợ)
+--   VD: "https://i.imgur.com/xxxxx.png"
+--
+-- CÁCH 3: Để trống "" = không có ảnh, hiện ★ thay thế
+--
+local IMAGE_ID = ""  -- ← THAY ẢNH VÀO ĐÂY
+
+local ImgFrame = Instance.new("Frame", Center)
+ImgFrame.Size = UDim2.new(0,180,0,180)
+ImgFrame.Position = UDim2.new(0.5,-90,0,20)
+ImgFrame.BackgroundColor3 = Color3.fromRGB(30,12,12)
+ImgFrame.BorderSizePixel = 0
+Instance.new("UICorner", ImgFrame).CornerRadius = UDim.new(0,14)
+local imgSt = Instance.new("UIStroke", ImgFrame)
+imgSt.Color = Color3.fromRGB(255,215,0)
+imgSt.Thickness = 2
+imgSt.Transparency = 0.4
+
+if IMAGE_ID ~= "" then
+    -- Hiện ảnh
+    local Img = Instance.new("ImageLabel", ImgFrame)
+    Img.Name = "UserImg"
+    Img.Size = UDim2.new(1,-8,1,-8)
+    Img.Position = UDim2.new(0,4,0,4)
+    Img.BackgroundTransparency = 1
+    Img.Image = IMAGE_ID
+    Img.ScaleType = Enum.ScaleType.Fit
+    Instance.new("UICorner", Img).CornerRadius = UDim.new(0,12)
+    Img.ImageTransparency = 1  -- sẽ fade in
+else
+    -- Không có ảnh → hiện ★ sao vàng to
+    local StarBig = Instance.new("TextLabel", ImgFrame)
+    StarBig.Name = "StarBig"
+    StarBig.Size = UDim2.new(1,0,1,0)
+    StarBig.Text = "★"
+    StarBig.TextColor3 = Color3.fromRGB(255,215,0)
+    StarBig.Font = Enum.Font.GothamBold
+    StarBig.TextSize = 80
+    StarBig.BackgroundTransparency = 1
+    StarBig.TextTransparency = 1  -- sẽ fade in
+end
+
+-- ═══ TIÊU ĐỀ ═══
+local Title = Instance.new("TextLabel", Center)
+Title.Size = UDim2.new(1,-20,0,28)
+Title.Position = UDim2.new(0,10,0,210)
+Title.Text = "FLOW  v85  —  RỒNG THIÊNG"
+Title.Font = Enum.Font.GothamBold
+Title.TextSize = 20
+Title.TextColor3 = Color3.fromRGB(255,215,0)
+Title.BackgroundTransparency = 1
+Title.TextTransparency = 1
+
+-- ═══ PHỤ ĐỀ ═══
+local Sub = Instance.new("TextLabel", Center)
+Sub.Size = UDim2.new(1,-20,0,18)
+Sub.Position = UDim2.new(0,10,0,242)
+Sub.Text = "🇻🇳  Tự hào sản phẩm Việt Nam"
+Sub.Font = Enum.Font.Gotham
+Sub.TextSize = 12
+Sub.TextColor3 = Color3.fromRGB(255,180,150)
+Sub.BackgroundTransparency = 1
+Sub.TextTransparency = 1
+
+-- ═══ CÂU NÓI ═══
+local Quote = Instance.new("TextLabel", Center)
+Quote.Size = UDim2.new(1,-30,0,30)
+Quote.Position = UDim2.new(0,15,0,268)
+Quote.Text = '"Không có gì quý hơn độc lập, tự do"'
+Quote.Font = Enum.Font.Gotham
+Quote.TextSize = 10
+Quote.TextColor3 = Color3.fromRGB(200,160,130)
+Quote.BackgroundTransparency = 1
+Quote.TextTransparency = 1
+
+local Author = Instance.new("TextLabel", Center)
+Author.Size = UDim2.new(1,-30,0,16)
+Author.Position = UDim2.new(0,15,0,296)
+Author.Text = "— Hồ Chí Minh"
+Author.Font = Enum.Font.GothamBold
+Author.TextSize = 9
+Author.TextColor3 = Color3.fromRGB(218,37,29)
+Author.BackgroundTransparency = 1
+Author.TextTransparency = 1
+
+-- ═══ TRẠNG THÁI LOADING ═══
+local StatusTxt = Instance.new("TextLabel", Center)
+StatusTxt.Size = UDim2.new(1,-30,0,16)
+StatusTxt.Position = UDim2.new(0,15,0,330)
+StatusTxt.Text = "Đang khởi động..."
+StatusTxt.Font = Enum.Font.Gotham
+StatusTxt.TextSize = 10
+StatusTxt.TextColor3 = Color3.fromRGB(180,180,180)
+StatusTxt.BackgroundTransparency = 1
+StatusTxt.TextTransparency = 1
+
+-- ═══ THANH TIẾN TRÌNH ═══
+local BarBG = Instance.new("Frame", Center)
+BarBG.Size = UDim2.new(0.8,0,0,8)
+BarBG.Position = UDim2.new(0.1,0,0,355)
+BarBG.BackgroundColor3 = Color3.fromRGB(40,20,20)
+BarBG.BorderSizePixel = 0
+Instance.new("UICorner", BarBG).CornerRadius = UDim.new(1,0)
+local barSt = Instance.new("UIStroke", BarBG)
+barSt.Color = Color3.fromRGB(80,30,30)
+barSt.Thickness = 1
+
+local BarFill = Instance.new("Frame", BarBG)
+BarFill.Size = UDim2.new(0,0,1,0)
+BarFill.BackgroundColor3 = Color3.fromRGB(218,37,29)
+BarFill.BorderSizePixel = 0
+Instance.new("UICorner", BarFill).CornerRadius = UDim.new(1,0)
+-- Gradient cho thanh tiến trình
+local barGrad = Instance.new("UIGradient", BarFill)
+barGrad.Color = ColorSequence.new{
+    ColorSequenceKeypoint.new(0, Color3.fromRGB(218,37,29)),
+    ColorSequenceKeypoint.new(0.5, Color3.fromRGB(255,100,50)),
+    ColorSequenceKeypoint.new(1, Color3.fromRGB(255,215,0)),
+}
+
+-- ═══ % HIỂN THỊ ═══
+local PctTxt = Instance.new("TextLabel", Center)
+PctTxt.Size = UDim2.new(0.8,0,0,16)
+PctTxt.Position = UDim2.new(0.1,0,0,368)
+PctTxt.Text = "0%"
+PctTxt.Font = Enum.Font.GothamBold
+PctTxt.TextSize = 11
+PctTxt.TextColor3 = Color3.fromRGB(255,215,0)
+PctTxt.BackgroundTransparency = 1
+PctTxt.TextTransparency = 1
+
+-- ═══ PHIÊN BẢN ═══
+local VerTxt = Instance.new("TextLabel", Center)
+VerTxt.Size = UDim2.new(1,-20,0,14)
+VerTxt.Position = UDim2.new(0,10,1,-22)
+VerTxt.Text = "v85 PHOENIX  •  Head-Only Hitbox  •  Smart Threat  •  Neon ESP"
+VerTxt.Font = Enum.Font.Gotham
+VerTxt.TextSize = 8
+VerTxt.TextColor3 = Color3.fromRGB(100,70,70)
+VerTxt.BackgroundTransparency = 1
+
+-- ═══════════════════════════════════════════
+-- ★ ANIMATION SEQUENCE
+-- ═══════════════════════════════════════════
+local TI = function(t,style)
+    return TweenInfo.new(t, style or Enum.EasingStyle.Quint, Enum.EasingDirection.Out)
+end
+local function Tw(obj,props,ti)
+    TS:Create(obj,ti,props):Play()
+end
+
+-- Các bước loading
+local STEPS = {
+    {pct=0,   text="Đang khởi động hệ thống..."},
+    {pct=12,  text="Kết nối Roblox Services..."},
+    {pct=25,  text="Tải module Threat Detection..."},
+    {pct=38,  text="Khởi tạo Smart Scan Engine..."},
+    {pct=50,  text="Thiết lập Hitbox Engine..."},
+    {pct=62,  text="Cấu hình Neon ESP..."},
+    {pct=75,  text="Tạo giao diện Rồng Thiêng..."},
+    {pct=88,  text="Kết nối player hooks..."},
+    {pct=100, text="✓  Hoàn tất — Chào mừng chiến binh! 🇻🇳"},
+}
+
+task.spawn(function()
+    -- Phase 1: Fade in khung (0.5s)
+    task.wait(0.2)
+
+    -- Fade in ảnh/sao
+    local imgOrStar = ImgFrame:FindFirstChild("UserImg") or ImgFrame:FindFirstChild("StarBig")
+    if imgOrStar then
+        if imgOrStar:IsA("ImageLabel") then
+            Tw(imgOrStar, {ImageTransparency=0}, TI(0.8))
+        else
+            Tw(imgOrStar, {TextTransparency=0}, TI(0.8))
+        end
+    end
+    -- Glow viền ảnh
+    Tw(imgSt, {Color=Color3.fromRGB(255,240,100), Transparency=0}, TI(0.8))
+
+    task.wait(0.3)
+
+    -- Fade in tiêu đề
+    Tw(Title, {TextTransparency=0}, TI(0.6))
+    task.wait(0.2)
+    Tw(Sub, {TextTransparency=0}, TI(0.5))
+    task.wait(0.15)
+    Tw(Quote, {TextTransparency=0}, TI(0.5))
+    task.wait(0.1)
+    Tw(Author, {TextTransparency=0}, TI(0.4))
+    task.wait(0.1)
+    Tw(StatusTxt, {TextTransparency=0}, TI(0.3))
+    Tw(PctTxt, {TextTransparency=0}, TI(0.3))
+
+    -- Phase 2: Loading bar (3.5s)
+    local totalTime = 3.5
+    local stepTime = totalTime / #STEPS
+
+    for i, step in ipairs(STEPS) do
+        StatusTxt.Text = step.text
+        local targetPct = step.pct / 100
+
+        Tw(BarFill, {Size=UDim2.new(targetPct,0,1,0)}, TI(stepTime*0.8))
+        PctTxt.Text = step.pct .. "%"
+
+        -- Hiệu ứng glow khi đạt mốc
+        if step.pct == 50 then
+            Tw(cSt, {Color=Color3.fromRGB(255,215,0)}, TI(0.3))
+            task.wait(0.15)
+            Tw(cSt, {Color=Color3.fromRGB(218,37,29)}, TI(0.3))
+        end
+
+        if step.pct == 100 then
+            -- Hoàn tất → đổi màu thanh bar sang vàng
+            Tw(BarFill, {BackgroundColor3=Color3.fromRGB(255,215,0)}, TI(0.3))
+            Tw(PctTxt, {TextColor3=Color3.fromRGB(0,255,100)}, TI(0.3))
+            Tw(StatusTxt, {TextColor3=Color3.fromRGB(0,255,100)}, TI(0.3))
+        end
+
+        task.wait(stepTime)
+    end
+
+    -- Phase 3: Flash + fade out (1s)
+    task.wait(0.3)
+
+    -- Flash trắng nhẹ
+    local Flash = Instance.new("Frame", BG)
+    Flash.Size = UDim2.new(1,0,1,0)
+    Flash.BackgroundColor3 = Color3.new(1,1,1)
+    Flash.BackgroundTransparency = 1
+    Flash.ZIndex = 100
+    Tw(Flash, {BackgroundTransparency=0.7}, TI(0.15))
+    task.wait(0.15)
+    Tw(Flash, {BackgroundTransparency=1}, TI(0.3))
+
+    -- Fade out toàn bộ
+    task.wait(0.2)
+    Tw(Center, {BackgroundTransparency=1}, TI(0.5))
+    Tw(cSt, {Transparency=1}, TI(0.5))
+    Tw(BG, {BackgroundTransparency=1}, TI(0.6))
+
+    -- Fade tất cả text/image
+    for _,d in ipairs(Center:GetDescendants()) do
+        if d:IsA("TextLabel") then
+            Tw(d, {TextTransparency=1}, TI(0.4))
+        elseif d:IsA("ImageLabel") then
+            Tw(d, {ImageTransparency=1}, TI(0.4))
+        elseif d:IsA("Frame") then
+            Tw(d, {BackgroundTransparency=1}, TI(0.4))
+        elseif d:IsA("UIStroke") then
+            Tw(d, {Transparency=1}, TI(0.4))
+        end
+    end
+
+    task.wait(0.7)
+    LoadGui:Destroy()
+end)
+
+-- ★ Đợi loading xong rồi mới chạy script chính
+task.wait(5.2)
+
+-----------------------------------------------------------------------
+-----------------------------------------------------------------------
+-- ★★★ MAIN SCRIPT BẮT ĐẦU TỪ ĐÂY ★★★
+-- (Dán toàn bộ code v85 RỒNG THIÊNG phía dưới)
+-----------------------------------------------------------------------
+-----------------------------------------------------------------------
+
+if _G._FlowKill then pcall(_G._FlowKill) end
+
+--[[
+╔═══════════════════════════════════════════════════════════════════╗
+║       🇻🇳  FLOW v85  —  RỒNG THIÊNG  |  Made in Việt Nam  🇻🇳    ║
+║  "Không có gì quý hơn độc lập, tự do"  — Hồ Chí Minh           ║
+║─────────────────────────────────────────────────────────────────  ║
+║  Head-Only Hitbox • Smart Threat • Neon ESP • Tab UI             ║
+╚═══════════════════════════════════════════════════════════════════╝
+]]
+
+if _G._FlowKill then pcall(_G._FlowKill) end
+
+local Players = game:GetService("Players")
+local RS      = game:GetService("RunService")
+local TS      = game:GetService("TweenService")
+local CoreGui = game:GetService("CoreGui")
+local Teams   = game:GetService("Teams")
+local UIS     = game:GetService("UserInputService")
+local LP      = Players.LocalPlayer
+local Cam     = workspace.CurrentCamera
+
+for _,n in ipairs({
+    "FlowV65_GUI","FlowV66_GUI","FlowV67_GUI","FlowV68_GUI","FlowV69_GUI",
+    "FlowV70_GUI","FlowV71_GUI","FlowV72_GUI","Flow_V80","Flow_V81",
+    "Flow_V82","Flow_V85","Elysium_VR"
+}) do local f=CoreGui:FindFirstChild(n); if f then f:Destroy() end end
+
+local VR = Instance.new("Folder",CoreGui); VR.Name="Elysium_VR"
+
+-----------------------------------------------------------------------
+-- 🎨 THEME — Lấy cảm hứng từ cờ đỏ sao vàng
+-----------------------------------------------------------------------
+local C = {
+    bg       = Color3.fromRGB(12,8,8),
+    panel    = Color3.fromRGB(18,12,12),
+    card     = Color3.fromRGB(24,16,16),
+    accent   = Color3.fromRGB(218,37,29),    -- đỏ cờ
+    gold     = Color3.fromRGB(255,215,0),     -- vàng sao
+    accent2  = Color3.fromRGB(255,180,0),
+    green    = Color3.fromRGB(0,220,100),
+    red      = Color3.fromRGB(255,50,50),
+    orange   = Color3.fromRGB(255,160,0),
+    text     = Color3.fromRGB(240,235,230),
+    dim      = Color3.fromRGB(120,100,95),
+    safe     = Color3.fromRGB(60,200,120),
+    threat   = Color3.fromRGB(255,60,40),
+}
+
+local TI_F = TweenInfo.new(0.2,Enum.EasingStyle.Quint)
+local TI_M = TweenInfo.new(0.35,Enum.EasingStyle.Quint)
+local TI_S = TweenInfo.new(0.5,Enum.EasingStyle.Quint)
+local function Tw(o,p,t) TS:Create(o,t or TI_F,p):Play() end
+
+-----------------------------------------------------------------------
+-- CONFIG
+-----------------------------------------------------------------------
+local Cfg = {
+    TargetAll = false,
+    Team = {},
+    HB = { On=false, Size=15, Trans=0.55, Wall=false, MaxD=300 },
+    ESP = {
+        On=false, Fade=true, NearD=50, FarD=900, Trans=0.25,
+        HL=true, Name=true, Dist=true, HP=true,
+        Wpn=true, Threat=true, Status=true,
+    },
+}
+
+-----------------------------------------------------------------------
+-- STATE
+-----------------------------------------------------------------------
+local HeadBak, Shadows, HBViz, ESPViz, PData = {},{},{},{},{}
+local Conns = {}
+local StaggerI = 0
+
+-----------------------------------------------------------------------
+-- TEAMS
+-----------------------------------------------------------------------
+local function SyncTeams()
+    for _,t in ipairs(Teams:GetChildren()) do
+        if t:IsA("Team") and not Cfg.Team[t.Name] then
+            Cfg.Team[t.Name]={Mode=0,Color=t.TeamColor.Color}
+        end
+    end
+    Cfg.Team["__N__"]=Cfg.Team["__N__"] or {Mode=0,Color=Color3.new(1,1,1)}
+end
+SyncTeams()
+table.insert(Conns, Teams.ChildAdded:Connect(SyncTeams))
+
+-----------------------------------------------------------------------
+-- UTILITY
+-----------------------------------------------------------------------
+local function MyRoot()
+    local c=LP.Character; return c and c:FindFirstChild("HumanoidRootPart")
+end
+local function Dist(root)
+    local mr=MyRoot()
+    if not mr or not root then return 9999 end
+    return (mr.Position-root.Position).Magnitude
+end
+local function HpColor(r)
+    r=math.clamp(r,0,1)
+    if r>0.5 then return Color3.fromRGB(math.floor((1-(r-.5)*2)*255),255,0)
+    else return Color3.fromRGB(255,math.floor(r*2*220),0) end
+end
+local function GetWpn(p)
+    local c=p.Character; if not c then return "" end
+    local t=c:FindFirstChildOfClass("Tool"); return t and t.Name or ""
+end
+
+-----------------------------------------------------------------------
+-- THREAT DETECT v4
+-----------------------------------------------------------------------
+local THREAT_KEYS = {
+    "want","crim","bount","jail","prison","escape","murder","kill",
+    "rob","steal","hostile","enemy","outlaw","fugitive","suspect",
+    "threat","danger","star","broke","flee","chase","attack",
+}
+local SAFE_KEYS = {
+    "safe","spawn","lobby","protect","shield","immune",
+    "invincib","peace","neutral","nofire","nopvp","god",
+}
+local WPN_KEYS = {
+    "gun","pistol","rifle","shotgun","ak47","m4a1","sword","knife",
+    "weapon","sniper","smg","revolver","glock","deagle",
+    "uzi","rpg","grenade","taser","crowbar","bow",
+    "scar","famas","aug","p90","minigun","lmg",
+    "remington","mossberg","spas","beretta","colt","musket",
+    "katana","axe","hammer","spear","dagger","blade","saber",
+    "crossbow","launcher","rocket","explosive",
+    "m16","m9","mp5","mp7","awp","awm","kar98","mosin",
+    "ak-47","m4","ar-15","ar15","mac-10","mac10","tommy",
+}
+local function Match(str,keys)
+    str=str:lower()
+    for _,k in ipairs(keys) do if str:find(k) then return true,k end end
+    return false
+end
+
+local function IsWpnTool(tool)
+    if not tool or not tool:IsA("Tool") then return false end
+    if Match(tool.Name, WPN_KEYS) then return true end
+    local signs=0
+    for _,d in ipairs(tool:GetDescendants()) do
+        if d:IsA("Sound") then
+            local n=d.Name:lower()
+            if n:find("fire") or n:find("shoot") or n:find("gun")
+            or n:find("shot") or n:find("reload") or n:find("slash")
+            or n:find("swing") or n:find("stab") then signs=signs+2 end
+        end
+        if d:IsA("RemoteEvent") or d:IsA("RemoteFunction") then
+            local n=d.Name:lower()
+            if n:find("fire") or n:find("shoot") or n:find("damage")
+            or n:find("attack") then signs=signs+2 end
+        end
+    end
+    return signs>=2
+end
+
+local function IsSafeZoned(p)
+    local c=p.Character; if not c then return false end
+    if c:FindFirstChildOfClass("ForceField") then return true end
+    for _,inst in ipairs({p,c}) do
+        for name,val in pairs(inst:GetAttributes()) do
+            if Match(name,SAFE_KEYS) then
+                if (typeof(val)=="boolean" and val) or (typeof(val)=="number" and val>0) then
+                    return true end
+            end
+        end
+        for _,child in ipairs(inst:GetChildren()) do
+            if child:IsA("ValueBase") and Match(child.Name,SAFE_KEYS) then
+                if child:IsA("BoolValue") and child.Value then return true end
+                if (child:IsA("NumberValue") or child:IsA("IntValue")) and child.Value>0 then return true end
+            end
+        end
+    end
+    return false
+end
+
+local function ChkVal(v)
+    local hit,k=Match(v.Name,THREAT_KEYS)
+    if not hit then return 0,nil end
+    if (v:IsA("NumberValue") or v:IsA("IntValue")) and v.Value>0 then return 40,k..":"..v.Value end
+    if v:IsA("BoolValue") and v.Value then return 40,k end
+    if v:IsA("StringValue") then
+        local lv=v.Value:lower()
+        if v.Value~="" and lv~="0" and lv~="false" and lv~="none" then return 35,k end
+    end
+    return 0,nil
+end
+
+local function ScoreThreat(p)
+    local c=p.Character
+    if not c then return 0,{} end
+    local hum=c:FindFirstChildOfClass("Humanoid")
+    if not hum or hum.Health<=0 then return 0,{} end
+    if IsSafeZoned(p) then return -100,{"🛡safe"} end
+    local score,reasons=0,{}
+    local function Add(pts,r) score=score+pts; table.insert(reasons,r) end
+
+    local ls=p:FindFirstChild("leaderstats")
+    if ls then for _,v in ipairs(ls:GetChildren()) do
+        if v:IsA("ValueBase") then local s,r=ChkVal(v); if s>0 then Add(s,"📊"..r) end end
+    end end
+
+    for _,v in ipairs(p:GetChildren()) do
+        if v:IsA("ValueBase") then local s,r=ChkVal(v); if s>0 then Add(s,"📋"..r) end
+        elseif v:IsA("Folder") or v:IsA("Configuration") then
+            for _,sv in ipairs(v:GetChildren()) do
+                if sv:IsA("ValueBase") then local s,r=ChkVal(sv); if s>0 then Add(s,"📁"..r) end end
+            end
+        end
+    end
+
+    for _,v in ipairs(c:GetChildren()) do
+        if v:IsA("ValueBase") then local s,r=ChkVal(v); if s>0 then Add(s,"👤"..r) end end
+    end
+
+    for _,inst in ipairs({p,c}) do
+        for name,val in pairs(inst:GetAttributes()) do
+            if Match(name,THREAT_KEYS) then
+                if (typeof(val)=="number" and val>0) or (typeof(val)=="boolean" and val)
+                or (typeof(val)=="string" and val~="" and val:lower()~="false") then
+                    Add(35,"🏷"..name)
+                end
+            end
+        end
+    end
+
+    local eq=c:FindFirstChildOfClass("Tool")
+    if eq and IsWpnTool(eq) then Add(35,"🔫"..eq.Name) end
+
+    local bp=p:FindFirstChild("Backpack")
+    if bp then for _,item in ipairs(bp:GetChildren()) do
+        if IsWpnTool(item) then Add(20,"🎒"..item.Name); break end
+    end end
+
+    local head=c:FindFirstChild("Head")
+    if head then for _,gui in ipairs(head:GetChildren()) do
+        if gui:IsA("BillboardGui") then
+            for _,d in ipairs(gui:GetDescendants()) do
+                if d:IsA("TextLabel") and d.Text~="" and Match(d.Text,THREAT_KEYS) then
+                    Add(30,"⚠"); break end
+            end
+        end
+    end end
+
+    return score,reasons
+end
+
+-----------------------------------------------------------------------
+-- SHOULD TARGET / CAN SEE
+-----------------------------------------------------------------------
+local function ShouldTarget(p,pd)
+    if p==LP then return false end
+    if Cfg.TargetAll then return true end
+    local key=p.Team and p.Team.Name or "__N__"
+    local d=Cfg.Team[key] or Cfg.Team["__N__"]
+    if not d or d.Mode==0 then return false end
+    if d.Mode==1 then return true end
+    if d.Mode==2 then return (pd.score or 0)>=25 end
+    return false
+end
+
+local function RawCanSee(char)
+    local root=char:FindFirstChild("HumanoidRootPart"); if not root then return false end
+    local filt={char}; if LP.Character then table.insert(filt,LP.Character) end
+    local prm=RaycastParams.new()
+    prm.FilterType=Enum.RaycastFilterType.Exclude
+    prm.FilterDescendantsInstances=filt
+    local o=Cam.CFrame.Position; local r=root.Position
+    for _,pt in ipairs({r,r+Vector3.new(0,2.5,0),r+Vector3.new(0,-2.5,0),
+        r+Vector3.new(1.5,0,0),r+Vector3.new(-1.5,0,0)}) do
+        local res=workspace:Raycast(o,pt-o,prm)
+        if not res or res.Instance:IsDescendantOf(char) then return true end
+    end
+    return false
+end
+
+-----------------------------------------------------------------------
+-- PLAYER DATA CACHE
+-----------------------------------------------------------------------
+local function GetPD(uid)
+    if not PData[uid] then
+        PData[uid]={t=0,tSee=0,tThreat=0,alive=false,target=false,
+            hbOn=false,espOn=false,inside=false,dist=9999,
+            score=0,reasons={},canSee=true,lastSeen=0,updated=false}
+    end
+    return PData[uid]
+end
+
+local function UpdatePD(p,now)
+    local uid=p.UserId; local pd=GetPD(uid)
+    pd.updated=false
+    if (now-pd.t)<0.1 then return pd end
+    pd.t=now; pd.updated=true
+    local c=p.Character; local hum=c and c:FindFirstChildOfClass("Humanoid")
+    pd.alive=c~=nil and hum~=nil and hum.Health>0
+    if not pd.alive then pd.target=false; pd.hbOn=false; pd.espOn=false; return pd end
+    local root=c:FindFirstChild("HumanoidRootPart")
+    pd.dist=Dist(root)
+    if (now-pd.tThreat)>=0.4 then
+        pd.tThreat=now
+        local ok,s,r=pcall(ScoreThreat,p)
+        if ok then pd.score=s; pd.reasons=r else pd.score=0; pd.reasons={} end
+    end
+    pd.target=ShouldTarget(p,pd)
+    if Cfg.HB.Wall then
+        if (now-pd.tSee)>=0.15 then pd.tSee=now
+            if RawCanSee(c) then pd.lastSeen=now end end
+        pd.canSee=(now-pd.lastSeen)<0.8
+    else pd.canSee=true end
+    pd.inside=root and pd.dist<(Cfg.HB.Size/2)
+    pd.hbOn=Cfg.HB.On and pd.target and pd.canSee and pd.dist<=Cfg.HB.MaxD
+    pd.espOn=Cfg.ESP.On and pd.target
+    return pd
+end
+
+local function ForceRecalc()
+    for _,pd in pairs(PData) do pd.t=0; pd.tThreat=0 end
+end
+
+-----------------------------------------------------------------------
+-- HEAD-ONLY HITBOX
+-----------------------------------------------------------------------
+local function SaveHead(uid,head)
+    if not HeadBak[uid] then
+        HeadBak[uid]={S=head.Size,T=head.Transparency,C=head.CanCollide,Q=head.CanQuery,M=head.Massless}
+    end
+end
+local function RestoreHead(uid,head)
+    local b=HeadBak[uid]; if not b then return end
+    pcall(function() head.Size=b.S; head.Transparency=b.T; head.CanCollide=b.C; head.CanQuery=b.Q; head.Massless=b.M end)
+end
+local function KillShadow(uid)
+    if Shadows[uid] then pcall(function() Shadows[uid]:Destroy() end); Shadows[uid]=nil end
+end
+local function MkShadow(p)
+    local c=p.Character; if not c then return end
+    local uid=p.UserId
+    if Shadows[uid] and Shadows[uid].Parent==c then return end
+    KillShadow(uid)
+    local s=Instance.new("Part")
+    s.Name="Head"; s.Size=Vector3.new(5,5,5); s.Transparency=1
+    s.CanCollide=false; s.CanQuery=true; s.CanTouch=false
+    s.Anchored=false; s.Massless=true; s.CastShadow=false; s.Parent=c
+    Shadows[uid]=s
+end
+
+local HBState={}
+local function ApplyHB(p,pd)
+    local c=p.Character; if not c then return end
+    local uid=p.UserId; local head=c:FindFirstChild("Head"); if not head then return end
+    local want=pd.hbOn and (pd.inside and "in" or "exp") or "off"
+    if HBState[uid]==want then return end
+    HBState[uid]=want
+    if want=="exp" then
+        KillShadow(uid); SaveHead(uid,head)
+        pcall(function()
+            local s=Cfg.HB.Size
+            head.Size=Vector3.new(s,s,s); head.Transparency=1
+            head.CanCollide=false; head.CanQuery=true; head.Massless=true
+        end)
+    elseif want=="in" then
+        SaveHead(uid,head)
+        local b=HeadBak[uid]
+        if b then pcall(function()
+            head.Size=b.S; head.Transparency=b.T; head.CanCollide=b.C
+            head.CanQuery=true; head.Massless=b.M
+        end) end
+        MkShadow(p)
+    else
+        KillShadow(uid); RestoreHead(uid,head); HeadBak[uid]=nil
+    end
+end
+
+local function TickShadows()
+    local cf=Cam.CFrame; local pos=cf.Position+cf.LookVector*3
+    for _,sh in pairs(Shadows) do
+        if sh and sh.Parent then pcall(function() sh.CFrame=CFrame.new(pos) end) end
+    end
+end
+
+-----------------------------------------------------------------------
+-- HITBOX VISUAL
+-----------------------------------------------------------------------
+local function EnsHBV(p)
+    local uid=p.UserId
+    if HBViz[uid] and HBViz[uid].Parent then return HBViz[uid] end
+    local f=Instance.new("Folder",VR); f.Name="HB_"..uid
+    local sb=Instance.new("SelectionBox",f); sb.Name="SB"; sb.LineThickness=0.06
+    HBViz[uid]=f; return f
+end
+local function UpdHBV(p,pd)
+    if not pd.hbOn or not pd.alive then
+        local f=HBViz[p.UserId]
+        if f then local sb=f:FindFirstChild("SB"); if sb then sb.Adornee=nil end end; return
+    end
+    local f=EnsHBV(p); local sb=f:FindFirstChild("SB")
+    local c=p.Character; local head=c and c:FindFirstChild("Head")
+    local root=c and c:FindFirstChild("HumanoidRootPart")
+    if not sb or not root then return end
+    local col=pd.inside and C.green or pd.score>=25 and C.red or C.orange
+    sb.Adornee=pd.inside and root or head
+    sb.Color3=col; sb.SurfaceColor3=col
+    sb.LineThickness=pd.inside and 0.12 or 0.06
+    sb.SurfaceTransparency=Cfg.HB.Trans
+end
+
+-----------------------------------------------------------------------
+-- ESP
+-----------------------------------------------------------------------
+local function EnsESP(p)
+    local uid=p.UserId
+    if ESPViz[uid] and ESPViz[uid].Parent then return ESPViz[uid] end
+    local f=Instance.new("Folder",VR); f.Name="ESP_"..uid
+    local hl=Instance.new("Highlight",f)
+    hl.Name="HL"; hl.DepthMode=Enum.HighlightDepthMode.AlwaysOnTop; hl.Enabled=false
+    local bg=Instance.new("BillboardGui",f)
+    bg.Name="BG"; bg.AlwaysOnTop=true; bg.LightInfluence=0
+    bg.Size=UDim2.new(0,230,0,160); bg.StudsOffset=Vector3.new(0,5.2,0)
+    bg.MaxDistance=2500; bg.Enabled=false
+    local ly=Instance.new("UIListLayout",bg)
+    ly.HorizontalAlignment=Enum.HorizontalAlignment.Center
+    ly.SortOrder=Enum.SortOrder.LayoutOrder; ly.Padding=UDim.new(0,1)
+    local function ML(nm,ord,h,fnt,sz)
+        local l=Instance.new("TextLabel",bg); l.Name=nm; l.LayoutOrder=ord
+        l.Size=UDim2.new(1,0,0,h); l.BackgroundTransparency=1
+        l.Font=fnt; l.TextSize=sz; l.TextStrokeTransparency=0
+        l.RichText=true; l.TextStrokeColor3=Color3.new(0,0,0)
+    end
+    ML("NL",1,19,Enum.Font.GothamBold,14)
+    ML("DL",2,20,Enum.Font.GothamBold,16)
+    ML("HL2",3,15,Enum.Font.Gotham,11)
+    local hb=Instance.new("Frame",bg); hb.Name="HBG"; hb.LayoutOrder=4
+    hb.Size=UDim2.new(0.82,0,0,6); hb.BackgroundColor3=Color3.fromRGB(25,5,5)
+    hb.BorderSizePixel=0
+    Instance.new("UICorner",hb).CornerRadius=UDim.new(1,0)
+    Instance.new("UIStroke",hb).Color=Color3.fromRGB(60,30,30)
+    local hf=Instance.new("Frame",hb); hf.Name="HBF"; hf.BorderSizePixel=0
+    hf.BackgroundColor3=C.green; hf.Size=UDim2.new(1,0,1,0)
+    Instance.new("UICorner",hf).CornerRadius=UDim.new(1,0)
+    ML("WL",5,14,Enum.Font.Gotham,10)
+    ML("TL",6,13,Enum.Font.Gotham,9)
+    local tsF=Instance.new("Frame",bg); tsF.Name="TSF"; tsF.LayoutOrder=7
+    tsF.Size=UDim2.new(0.65,0,0,4); tsF.BackgroundColor3=Color3.fromRGB(30,15,15)
+    tsF.BorderSizePixel=0
+    Instance.new("UICorner",tsF).CornerRadius=UDim.new(1,0)
+    local tsB=Instance.new("Frame",tsF); tsB.Name="TSB"; tsB.BorderSizePixel=0
+    tsB.Size=UDim2.new(0,0,1,0); tsB.BackgroundColor3=C.orange
+    Instance.new("UICorner",tsB).CornerRadius=UDim.new(1,0)
+    ML("SL",8,14,Enum.Font.GothamBold,10)
+    ESPViz[uid]=f; return f
+end
+
+local function CalcFade(d)
+    if not Cfg.ESP.Fade then return 0 end
+    return math.clamp((d-Cfg.ESP.NearD)/math.max(Cfg.ESP.FarD-Cfg.ESP.NearD,1),0,1)
+end
+
+local function UpdESP(p,pd)
+    local uid=p.UserId
+    if not pd.espOn or not pd.alive then
+        local f=ESPViz[uid]
+        if f and f.Parent then
+            local hl=f:FindFirstChild("HL"); if hl then hl.Enabled=false end
+            local bg=f:FindFirstChild("BG"); if bg then bg.Enabled=false end
+        end; return
+    end
+    local f=EnsESP(p)
+    local c=p.Character; local root=c and c:FindFirstChild("HumanoidRootPart")
+    local hum=c and c:FindFirstChildOfClass("Humanoid")
+    if not root or not hum then return end
+    local dist=pd.dist; local fade=CalcFade(dist)
+    local threat=pd.score>=25
+    local base=threat and C.threat or C.accent2
+    local hp=hum.Health; local mx=math.max(hum.MaxHealth,1)
+    local hpR=math.clamp(hp/mx,0,1); local hpC=HpColor(hpR)
+    local et=Cfg.ESP.Trans
+    local tf=math.max(math.min(fade*0.5,0.55), et)
+
+    local hl=f:FindFirstChild("HL"); local bg=f:FindFirstChild("BG")
+    if bg then bg.Adornee=root; bg.Enabled=true end
+
+    -- ★ Highlight: adornee = root khi hitbox bật (tránh highlight Head to)
+    if hl then
+        if Cfg.ESP.HL then
+            hl.Enabled=true
+            hl.Adornee = pd.hbOn and root or c
+            hl.FillColor=pd.inside and C.green or base
+            hl.OutlineColor=threat and C.red or C.accent2
+            hl.FillTransparency=math.max(et, pd.inside and 0.15 or math.max(0.08, fade*0.7))
+            hl.OutlineTransparency=math.max(et*0.4, fade*0.45)
+        else hl.Enabled=false end
+    end
+
+    local nl=bg and bg:FindFirstChild("NL")
+    local dl=bg and bg:FindFirstChild("DL")
+    local h2=bg and bg:FindFirstChild("HL2")
+    local hbg=bg and bg:FindFirstChild("HBG")
+    local hbf=hbg and hbg:FindFirstChild("HBF")
+    local wl=bg and bg:FindFirstChild("WL")
+    local tl=bg and bg:FindFirstChild("TL")
+    local tsF2=bg and bg:FindFirstChild("TSF")
+    local tsB2=tsF2 and tsF2:FindFirstChild("TSB")
+    local sl=bg and bg:FindFirstChild("SL")
+
+    if nl then nl.Visible=Cfg.ESP.Name; if nl.Visible then
+        local tag=threat and string.format(' <font color="#FF4444"><b>[⚠%d]</b></font>',pd.score) or ""
+        nl.Text='<b>'..p.Name..'</b>'..tag
+        nl.TextColor3=base:Lerp(C.dim,fade*0.35); nl.TextTransparency=tf
+    end end
+    if dl then dl.Visible=Cfg.ESP.Dist; if dl.Visible then
+        local dr=math.clamp(dist/math.max(Cfg.ESP.FarD,1),0,1)
+        local dc=C.green:Lerp(C.red,dr)
+        local ic=dist<50 and "◉" or dist<150 and "◎" or "○"
+        dl.Text=string.format('%s <b>%.0f</b> <font color="#999">studs</font>',ic,dist)
+        dl.TextColor3=dc; dl.TextTransparency=math.max(math.min(tf,0.3),et)
+    end end
+    if h2 then h2.Visible=Cfg.ESP.HP; if h2.Visible then
+        h2.Text=string.format('<font color="#%02X%02X%02X">❤ %.0f/%.0f</font>',
+            math.floor(hpC.R*255),math.floor(hpC.G*255),math.floor(hpC.B*255),hp,mx)
+        h2.TextTransparency=tf
+    end end
+    if hbg then hbg.Visible=Cfg.ESP.HP
+        if hbg.Visible then hbg.BackgroundTransparency=math.max(et,fade*0.4) end end
+    if hbf and Cfg.ESP.HP then hbf.Size=UDim2.new(hpR,0,1,0); hbf.BackgroundColor3=hpC end
+    if wl then wl.Visible=Cfg.ESP.Wpn; if wl.Visible then
+        local w=GetWpn(p)
+        wl.Text=w~="" and ('🔫 <font color="#FFD700"><b>'..w..'</b></font>') or ""
+        wl.TextTransparency=tf
+    end end
+    if tl then tl.Visible=Cfg.ESP.Threat and threat; if tl.Visible then
+        local pts={}
+        for i,r in ipairs(pd.reasons) do
+            if i>3 then table.insert(pts,"+"..#pd.reasons-3); break end
+            table.insert(pts,r) end
+        tl.Text='<font color="#FF9900">'..table.concat(pts," | ")..'</font>'
+        tl.TextTransparency=tf
+    end end
+    if tsF2 then tsF2.Visible=Cfg.ESP.Threat and pd.score>0; if tsF2.Visible and tsB2 then
+        local sr=math.clamp(pd.score/100,0,1)
+        tsB2.Size=UDim2.new(sr,0,1,0)
+        tsB2.BackgroundColor3=sr<0.3 and C.orange or sr<0.6 and Color3.fromRGB(255,120,0) or C.red
+    end end
+    if sl then sl.Visible=Cfg.ESP.Status; if sl.Visible then
+        if pd.inside then sl.Text='<font color="#00FF88"><b>⚡ SHADOW</b></font>'; sl.TextTransparency=0
+        elseif pd.hbOn then sl.Text='<font color="#FFD000">● HITBOX</font>'; sl.TextTransparency=tf*0.5
+        else sl.Text="" end
+    end end
+end
+
+-----------------------------------------------------------------------
+-- CLEANUP
+-----------------------------------------------------------------------
+local function FullReset(p)
+    local uid=p.UserId; KillShadow(uid); HBState[uid]=nil
+    local c=p.Character
+    if c then local h=c:FindFirstChild("Head"); if h then RestoreHead(uid,h) end end
+    HeadBak[uid]=nil; PData[uid]=nil
+end
+local function HideVis(uid)
+    local h=HBViz[uid]; if h then local s=h:FindFirstChild("SB"); if s then s.Adornee=nil end end
+    local e=ESPViz[uid]; if e and e.Parent then
+        local hl=e:FindFirstChild("HL"); if hl then hl.Enabled=false end
+        local bg=e:FindFirstChild("BG"); if bg then bg.Enabled=false end
+    end
+end
+local function HookP(p)
+    table.insert(Conns, p.CharacterAdded:Connect(function()
+        HeadBak[p.UserId]=nil; PData[p.UserId]=nil; HBState[p.UserId]=nil
+        KillShadow(p.UserId); HideVis(p.UserId) end))
+    table.insert(Conns, p.CharacterRemoving:Connect(function() FullReset(p) end))
+end
+for _,p in ipairs(Players:GetPlayers()) do HookP(p) end
+table.insert(Conns, Players.PlayerAdded:Connect(HookP))
+table.insert(Conns, Players.PlayerRemoving:Connect(function(p)
+    FullReset(p); local uid=p.UserId
+    if HBViz[uid] then pcall(function() HBViz[uid]:Destroy() end); HBViz[uid]=nil end
+    if ESPViz[uid] then pcall(function() ESPViz[uid]:Destroy() end); ESPViz[uid]=nil end
+end))
+
+-----------------------------------------------------------------------
+-- 🇻🇳 UI — RỒNG THIÊNG
+-----------------------------------------------------------------------
+local function BuildUI()
+    local Scr=Instance.new("ScreenGui",CoreGui)
+    Scr.Name="Flow_V85"; Scr.ResetOnSpawn=false; Scr.ZIndexBehavior=Enum.ZIndexBehavior.Sibling
+
+    -- MAIN FRAME
+    local Main=Instance.new("Frame",Scr)
+    Main.Name="M"; Main.Size=UDim2.new(0,480,0,560)
+    Main.Position=UDim2.new(0.5,-240,0.5,-280)
+    Main.BackgroundColor3=C.bg; Main.BorderSizePixel=0
+    Main.Active=true; Main.Draggable=true; Main.ClipsDescendants=true
+    Instance.new("UICorner",Main).CornerRadius=UDim.new(0,14)
+    local mSt=Instance.new("UIStroke",Main); mSt.Color=C.accent; mSt.Thickness=2; mSt.Transparency=0.2
+
+    -- ═══ HEADER — CỜ ĐỎ SAO VÀNG ═══
+    local TB=Instance.new("Frame",Main)
+    TB.Size=UDim2.new(1,0,0,70); TB.BackgroundColor3=Color3.fromRGB(180,30,25)
+    TB.BorderSizePixel=0
+    Instance.new("UICorner",TB).CornerRadius=UDim.new(0,14)
+    -- Gradient đỏ
+    local tg=Instance.new("UIGradient",TB)
+    tg.Color=ColorSequence.new{
+        ColorSequenceKeypoint.new(0,Color3.fromRGB(200,35,28)),
+        ColorSequenceKeypoint.new(0.5,Color3.fromRGB(180,25,20)),
+        ColorSequenceKeypoint.new(1,Color3.fromRGB(140,15,12))}
+    tg.Rotation=135
+
+    -- Sao vàng ★
+    local Star=Instance.new("TextLabel",TB)
+    Star.Size=UDim2.new(0,40,0,40); Star.Position=UDim2.new(0,12,0,6)
+    Star.Text="★"; Star.TextColor3=C.gold; Star.Font=Enum.Font.GothamBold
+    Star.TextSize=32; Star.BackgroundTransparency=1
+
+    -- Title
+    local TL=Instance.new("TextLabel",TB)
+    TL.Size=UDim2.new(1,-110,0,22); TL.Position=UDim2.new(0,58,0,8)
+    TL.Text="FLOW  v85  —  RỒNG THIÊNG"; TL.Font=Enum.Font.GothamBold
+    TL.TextSize=16; TL.TextColor3=C.gold; TL.BackgroundTransparency=1
+    TL.TextXAlignment=Enum.TextXAlignment.Left
+    local TL2=Instance.new("TextLabel",TB)
+    TL2.Size=UDim2.new(1,-110,0,14); TL2.Position=UDim2.new(0,58,0,30)
+    TL2.Text="🇻🇳  Tự hào sản phẩm Việt Nam  •  Made in Vietnam"
+    TL2.Font=Enum.Font.Gotham; TL2.TextSize=10; TL2.TextColor3=Color3.fromRGB(255,220,180)
+    TL2.BackgroundTransparency=1; TL2.TextXAlignment=Enum.TextXAlignment.Left
+    local TL3=Instance.new("TextLabel",TB)
+    TL3.Size=UDim2.new(1,-110,0,12); TL3.Position=UDim2.new(0,58,0,46)
+    TL3.Text="\"Không có gì quý hơn độc lập, tự do\" — Hồ Chí Minh"
+    TL3.Font=Enum.Font.Gotham; TL3.TextSize=8; TL3.TextColor3=Color3.fromRGB(255,200,150)
+    TL3.BackgroundTransparency=1; TL3.TextXAlignment=Enum.TextXAlignment.Left
+    TL3.TextTransparency=0.3
+
+    -- Close button
+    local XB=Instance.new("TextButton",TB)
+    XB.Size=UDim2.new(0,28,0,28); XB.Position=UDim2.new(1,-36,0,8)
+    XB.Text="✕"; XB.TextColor3=C.gold; XB.Font=Enum.Font.GothamBold; XB.TextSize=14
+    XB.BackgroundColor3=Color3.fromRGB(120,15,10); XB.BorderSizePixel=0
+    Instance.new("UICorner",XB).CornerRadius=UDim.new(0,6)
+    XB.MouseButton1Click:Connect(function()
+        Tw(Main,{Size=UDim2.new(0,480,0,0)},TI_M)
+        task.delay(0.35,function() Main.Visible=false; Main.Size=UDim2.new(0,480,0,560) end)
+    end)
+
+    -- ═══ TAB BAR ═══
+    local TabBar=Instance.new("Frame",Main)
+    TabBar.Size=UDim2.new(1,-16,0,36); TabBar.Position=UDim2.new(0,8,0,76)
+    TabBar.BackgroundColor3=C.panel; TabBar.BorderSizePixel=0
+    Instance.new("UICorner",TabBar).CornerRadius=UDim.new(0,10)
+    local tbL=Instance.new("UIListLayout",TabBar)
+    tbL.FillDirection=Enum.FillDirection.Horizontal
+    tbL.HorizontalAlignment=Enum.HorizontalAlignment.Center; tbL.Padding=UDim.new(0,3)
+    Instance.new("UIPadding",TabBar).PaddingLeft=UDim.new(0,3)
+
+    -- ═══ CONTENT ═══
+    local Content=Instance.new("Frame",Main)
+    Content.Size=UDim2.new(1,-16,1,-148); Content.Position=UDim2.new(0,8,0,116)
+    Content.BackgroundTransparency=1; Content.ClipsDescendants=true
+
+    -- ═══ STATUS BAR ═══
+    local SBar=Instance.new("Frame",Main)
+    SBar.Size=UDim2.new(1,-16,0,24); SBar.Position=UDim2.new(0,8,1,-28)
+    SBar.BackgroundColor3=C.panel; SBar.BorderSizePixel=0
+    Instance.new("UICorner",SBar).CornerRadius=UDim.new(0,6)
+    local SBL=Instance.new("TextLabel",SBar)
+    SBL.Name="SBL"; SBL.Size=UDim2.new(1,-12,1,0); SBL.Position=UDim2.new(0,6,0,0)
+    SBL.Text="🇻🇳 Sẵn sàng"; SBL.TextColor3=C.dim; SBL.Font=Enum.Font.Gotham
+    SBL.TextSize=9; SBL.TextXAlignment=Enum.TextXAlignment.Left; SBL.BackgroundTransparency=1
+
+    -- ═══ TAB SYSTEM ═══
+    local tabs={}
+    local function MkScroll(par)
+        local s=Instance.new("ScrollingFrame",par)
+        s.Size=UDim2.new(1,0,1,0); s.BackgroundTransparency=1
+        s.AutomaticCanvasSize=Enum.AutomaticSize.Y; s.CanvasSize=UDim2.new(0,0,0,0)
+        s.ScrollBarThickness=2; s.ScrollBarImageColor3=C.accent; s.BorderSizePixel=0
+        s.Visible=false
+        local l=Instance.new("UIListLayout",s); l.Padding=UDim.new(0,5)
+        l.SortOrder=Enum.SortOrder.LayoutOrder
+        local p2=Instance.new("UIPadding",s)
+        p2.PaddingTop=UDim.new(0,4); p2.PaddingBottom=UDim.new(0,10)
+        return s
+    end
+
+    local function MkTab(name,icon)
+        local btn=Instance.new("TextButton",TabBar)
+        btn.Size=UDim2.new(0,150,1,-6); btn.Text=icon.."  "..name
+        btn.Font=Enum.Font.GothamBold; btn.TextSize=11; btn.TextColor3=C.dim
+        btn.BackgroundColor3=C.bg; btn.BorderSizePixel=0; btn.AutoButtonColor=false
+        Instance.new("UICorner",btn).CornerRadius=UDim.new(0,8)
+        local line=Instance.new("Frame",btn)
+        line.Size=UDim2.new(0.5,0,0,3); line.Position=UDim2.new(0.25,0,1,-4)
+        line.BackgroundColor3=C.gold; line.BorderSizePixel=0; line.Visible=false
+        Instance.new("UICorner",line).CornerRadius=UDim.new(1,0)
+        local scroll=MkScroll(Content)
+        tabs[name]={btn=btn,line=line,scroll=scroll}
+        btn.MouseButton1Click:Connect(function()
+            for n,d in pairs(tabs) do
+                local a=(n==name); d.scroll.Visible=a; d.line.Visible=a
+                Tw(d.btn,{TextColor3=a and C.gold or C.dim,
+                    BackgroundColor3=a and Color3.fromRGB(40,15,15) or C.bg})
+            end
+        end)
+        return scroll
+    end
+
+    local tT=MkTab("MỤC TIÊU","🎯")
+    local tH=MkTab("HITBOX","📦")
+    local tE=MkTab("ESP","👁")
+    tabs["MỤC TIÊU"].btn.TextColor3=C.gold
+    tabs["MỤC TIÊU"].btn.BackgroundColor3=Color3.fromRGB(40,15,15)
+    tabs["MỤC TIÊU"].line.Visible=true
+    tabs["MỤC TIÊU"].scroll.Visible=true
+
+    -- ═══ UI BUILDERS ═══
+    local function Card(par,ord,h)
+        local f=Instance.new("Frame",par); f.LayoutOrder=ord or 0
+        f.Size=UDim2.new(1,0,0,h or 38); f.BackgroundColor3=C.card; f.BorderSizePixel=0
+        Instance.new("UICorner",f).CornerRadius=UDim.new(0,10); return f
+    end
+
+    local function Header(par,txt,ord)
+        local f=Card(par,ord,26)
+        f.BackgroundColor3=Color3.fromRGB(50,15,15)
+        local g=Instance.new("UIGradient",f)
+        g.Color=ColorSequence.new{
+            ColorSequenceKeypoint.new(0,Color3.fromRGB(70,15,12)),
+            ColorSequenceKeypoint.new(1,Color3.fromRGB(25,10,10))}
+        local l=Instance.new("TextLabel",f)
+        l.Size=UDim2.new(1,-14,1,0); l.Position=UDim2.new(0,12,0,0)
+        l.Text="★ "..txt; l.TextColor3=C.gold; l.Font=Enum.Font.GothamBold
+        l.TextSize=10; l.TextXAlignment=Enum.TextXAlignment.Left; l.BackgroundTransparency=1
+    end
+
+    local function Toggle(par,lbl,init,cb,ord,ac)
+        ac=ac or C.accent; local f=Card(par,ord,38)
+        local trk=Instance.new("Frame",f)
+        trk.Size=UDim2.new(0,40,0,20); trk.Position=UDim2.new(1,-48,0.5,-10)
+        trk.BackgroundColor3=init and ac or Color3.fromRGB(50,35,35); trk.BorderSizePixel=0
+        Instance.new("UICorner",trk).CornerRadius=UDim.new(1,0)
+        local dot=Instance.new("Frame",trk)
+        dot.Size=UDim2.new(0,14,0,14)
+        dot.Position=init and UDim2.new(1,-17,0.5,-7) or UDim2.new(0,3,0.5,-7)
+        dot.BackgroundColor3=init and C.gold or Color3.new(0.7,0.7,0.7)
+        dot.BorderSizePixel=0
+        Instance.new("UICorner",dot).CornerRadius=UDim.new(1,0)
+        local tl=Instance.new("TextLabel",f)
+        tl.Size=UDim2.new(1,-58,1,0); tl.Position=UDim2.new(0,12,0,0)
+        tl.Text=lbl; tl.Font=Enum.Font.Gotham; tl.TextSize=11
+        tl.TextColor3=init and C.text or C.dim
+        tl.TextXAlignment=Enum.TextXAlignment.Left; tl.BackgroundTransparency=1
+        local on=init
+        local btn=Instance.new("TextButton",f)
+        btn.Size=UDim2.new(1,0,1,0); btn.BackgroundTransparency=1; btn.Text=""
+        btn.MouseButton1Click:Connect(function()
+            on=not on
+            Tw(trk,{BackgroundColor3=on and ac or Color3.fromRGB(50,35,35)})
+            Tw(dot,{Position=on and UDim2.new(1,-17,0.5,-7) or UDim2.new(0,3,0.5,-7),
+                BackgroundColor3=on and C.gold or Color3.new(0.7,0.7,0.7)})
+            Tw(tl,{TextColor3=on and C.text or C.dim}); cb(on)
+        end)
+    end
+
+    local function SubTgl(par,lbl,init,cb,ord,ac)
+        ac=ac or C.accent2
+        local f=Instance.new("Frame",par); f.LayoutOrder=ord
+        f.Size=UDim2.new(1,0,0,30); f.BackgroundColor3=Color3.fromRGB(16,12,12)
+        f.BorderSizePixel=0
+        Instance.new("UICorner",f).CornerRadius=UDim.new(0,7)
+        local al=Instance.new("Frame",f)
+        al.Size=UDim2.new(0,3,0.5,0); al.Position=UDim2.new(0,7,0.25,0)
+        al.BackgroundColor3=ac; al.BorderSizePixel=0
+        Instance.new("UICorner",al).CornerRadius=UDim.new(1,0)
+        local trk=Instance.new("Frame",f)
+        trk.Size=UDim2.new(0,32,0,14); trk.Position=UDim2.new(1,-40,0.5,-7)
+        trk.BackgroundColor3=init and ac or Color3.fromRGB(40,30,30); trk.BorderSizePixel=0
+        Instance.new("UICorner",trk).CornerRadius=UDim.new(1,0)
+        local dot=Instance.new("Frame",trk)
+        dot.Size=UDim2.new(0,10,0,10)
+        dot.Position=init and UDim2.new(1,-12,0.5,-5) or UDim2.new(0,2,0.5,-5)
+        dot.BackgroundColor3=init and C.gold or Color3.new(0.6,0.6,0.6)
+        dot.BorderSizePixel=0
+        Instance.new("UICorner",dot).CornerRadius=UDim.new(1,0)
+        local tl=Instance.new("TextLabel",f)
+        tl.Size=UDim2.new(1,-50,1,0); tl.Position=UDim2.new(0,16,0,0)
+        tl.Text=lbl; tl.Font=Enum.Font.Gotham; tl.TextSize=10
+        tl.TextColor3=init and Color3.fromRGB(210,200,190) or C.dim
+        tl.TextXAlignment=Enum.TextXAlignment.Left; tl.BackgroundTransparency=1
+        local on=init~=false
+        local btn=Instance.new("TextButton",f)
+        btn.Size=UDim2.new(1,0,1,0); btn.BackgroundTransparency=1; btn.Text=""
+        btn.MouseButton1Click:Connect(function()
+            on=not on
+            Tw(trk,{BackgroundColor3=on and ac or Color3.fromRGB(40,30,30)})
+            Tw(dot,{Position=on and UDim2.new(1,-12,0.5,-5) or UDim2.new(0,2,0.5,-5),
+                BackgroundColor3=on and C.gold or Color3.new(0.6,0.6,0.6)})
+            Tw(tl,{TextColor3=on and Color3.fromRGB(210,200,190) or C.dim}); cb(on)
+        end)
+    end
+
+    local function Slider(par,lbl,mn,mx,def,dp,cb,ord)
+        local f=Card(par,ord,48)
+        local tl=Instance.new("TextLabel",f)
+        tl.Size=UDim2.new(1,-14,0,22); tl.Position=UDim2.new(0,12,0,2)
+        tl.Text=lbl..": "..def; tl.TextColor3=C.text; tl.Font=Enum.Font.Gotham; tl.TextSize=11
+        tl.TextXAlignment=Enum.TextXAlignment.Left; tl.BackgroundTransparency=1
+        local trk=Instance.new("Frame",f)
+        trk.Size=UDim2.new(1,-24,0,6); trk.Position=UDim2.new(0,12,0,32)
+        trk.BackgroundColor3=Color3.fromRGB(50,35,35); trk.BorderSizePixel=0
+        Instance.new("UICorner",trk).CornerRadius=UDim.new(1,0)
+        local fill=Instance.new("Frame",trk)
+        fill.Size=UDim2.new((def-mn)/math.max(mx-mn,1),0,1,0)
+        fill.BackgroundColor3=C.accent; fill.BorderSizePixel=0
+        Instance.new("UICorner",fill).CornerRadius=UDim.new(1,0)
+        local th=Instance.new("TextButton",trk)
+        th.Size=UDim2.new(0,16,0,16)
+        th.Position=UDim2.new((def-mn)/math.max(mx-mn,1),-8,0.5,-8)
+        th.BackgroundColor3=C.gold; th.Text=""; th.BorderSizePixel=0; th.ZIndex=5
+        Instance.new("UICorner",th).CornerRadius=UDim.new(1,0)
+        local prec=10^dp; local drag=false
+        local function apX(ix)
+            local tw=trk.AbsoluteSize.X; if tw<=0 then return end
+            local rel=math.clamp((ix-trk.AbsolutePosition.X)/tw,0,1)
+            local v=math.floor((mn+(mx-mn)*rel)*prec+0.5)/prec; v=math.clamp(v,mn,mx)
+            fill.Size=UDim2.new(rel,0,1,0); th.Position=UDim2.new(rel,-8,0.5,-8)
+            tl.Text=lbl..": "..v; cb(v)
+        end
+        th.InputBegan:Connect(function(i) if i.UserInputType==Enum.UserInputType.MouseButton1 or i.UserInputType==Enum.UserInputType.Touch then drag=true end end)
+        trk.InputBegan:Connect(function(i) if i.UserInputType==Enum.UserInputType.MouseButton1 or i.UserInputType==Enum.UserInputType.Touch then drag=true; apX(i.Position.X) end end)
+        UIS.InputChanged:Connect(function(i) if drag and (i.UserInputType==Enum.UserInputType.MouseMovement or i.UserInputType==Enum.UserInputType.Touch) then apX(i.Position.X) end end)
+        UIS.InputEnded:Connect(function(i) if i.UserInputType==Enum.UserInputType.MouseButton1 or i.UserInputType==Enum.UserInputType.Touch then drag=false end end)
+    end
+
+    -- ══════════════════════════════════════════
+    -- TAB 1: MỤC TIÊU
+    -- ══════════════════════════════════════════
+    Toggle(tT,"🎯  NHẮM TẤT CẢ — bỏ qua team",false,function(v) Cfg.TargetAll=v; ForceRecalc() end,1,C.red)
+
+    Header(tT,"ĐIỀU KHIỂN TEAM  •  TẮT / TẤT CẢ / ĐE DỌA",5)
+    local inf=Card(tT,6,48); inf.BackgroundColor3=Color3.fromRGB(15,20,10)
+    local il=Instance.new("TextLabel",inf)
+    il.Size=UDim2.new(1,-14,1,-6); il.Position=UDim2.new(0,7,0,3)
+    il.Text="TẮT = bỏ qua  |  TẤT CẢ = nhắm hết  |  ĐE DỌA = chỉ khi:\n• Wanted/Criminal/Bounty > 0  • Cầm vũ khí (tên/sound/remote)\n• Text \"wanted\" trên đầu  • ForceField/SafeZone → bỏ qua"
+    il.TextColor3=Color3.fromRGB(160,200,120); il.Font=Enum.Font.Gotham; il.TextSize=9
+    il.TextWrapped=true; il.TextXAlignment=Enum.TextXAlignment.Left; il.BackgroundTransparency=1
+
+    local ML={[0]="TẮT",[1]="TẤT CẢ",[2]="ĐE DỌA"}
+    local MCol={[0]=Color3.fromRGB(50,40,40),[1]=Color3.fromRGB(0,120,60),[2]=Color3.fromRGB(200,80,0)}
+    local function TRow(nm,dat,ord)
+        local f=Card(tT,ord,36)
+        local dot=Instance.new("Frame",f)
+        dot.Size=UDim2.new(0,10,0,10); dot.Position=UDim2.new(0,10,0.5,-5)
+        dot.BackgroundColor3=dat.Color; dot.BorderSizePixel=0
+        Instance.new("UICorner",dot).CornerRadius=UDim.new(1,0)
+        local nl=Instance.new("TextLabel",f)
+        nl.Size=UDim2.new(0.48,0,1,0); nl.Position=UDim2.new(0,26,0,0)
+        nl.Text=nm; nl.TextColor3=C.text; nl.Font=Enum.Font.Gotham; nl.TextSize=11
+        nl.TextXAlignment=Enum.TextXAlignment.Left; nl.BackgroundTransparency=1
+        local mb=Instance.new("TextButton",f)
+        mb.Size=UDim2.new(0,80,0,24); mb.Position=UDim2.new(1,-88,0.5,-12)
+        mb.Text=ML[dat.Mode]; mb.TextColor3=Color3.new(1,1,1)
+        mb.Font=Enum.Font.GothamBold; mb.TextSize=9
+        mb.BackgroundColor3=MCol[dat.Mode]; mb.BorderSizePixel=0
+        Instance.new("UICorner",mb).CornerRadius=UDim.new(0,6)
+        mb.MouseButton1Click:Connect(function()
+            dat.Mode=(dat.Mode+1)%3; ForceRecalc()
+            mb.Text=ML[dat.Mode]; Tw(mb,{BackgroundColor3=MCol[dat.Mode]})
+        end)
+    end
+    local to=10
+    for n,d in pairs(Cfg.Team) do if n~="__N__" then TRow(n,d,to); to=to+1 end end
+    TRow("Không Team / Chung",Cfg.Team["__N__"],to)
+
+    -- ══════════════════════════════════════════
+    -- TAB 2: HITBOX
+    -- ══════════════════════════════════════════
+    Header(tH,"HITBOX CHỈ ĐẦU  •  Không Giật",1)
+    Toggle(tH,"Bật Hitbox Expander",false,function(v) Cfg.HB.On=v; ForceRecalc() end,2)
+    Toggle(tH,"Kiểm Tra Tường (5 Tia)",false,function(v) Cfg.HB.Wall=v; ForceRecalc() end,3)
+    Slider(tH,"Kích Thước Hitbox",1,60,15,0,function(v) Cfg.HB.Size=v end,4)
+    Slider(tH,"Độ Trong Suốt Hitbox",0,1,0.55,2,function(v) Cfg.HB.Trans=v end,5)
+    Slider(tH,"Khoảng Cách Tối Đa",50,500,300,0,function(v) Cfg.HB.MaxD=v; ForceRecalc() end,6)
+
+    local shI=Card(tH,7,60); shI.BackgroundColor3=Color3.fromRGB(10,18,10)
+    local shL=Instance.new("TextLabel",shI)
+    shL.Size=UDim2.new(1,-14,1,-6); shL.Position=UDim2.new(0,7,0,3)
+    shL.Text=[[★ CHỈ phóng to Head — không đụng thân/chân → KHÔNG GIẬT
+★ Head là body part thật → game nhận hit → sát thương ✓
+★ Đứng trong hitbox → Shadow "Head" trước camera
+  → Bắn hướng nào cũng trúng enemy ✓]]
+    shL.TextColor3=C.green; shL.Font=Enum.Font.Gotham; shL.TextSize=9
+    shL.TextWrapped=true; shL.TextXAlignment=Enum.TextXAlignment.Left; shL.BackgroundTransparency=1
+
+    -- ══════════════════════════════════════════
+    -- TAB 3: ESP
+    -- ══════════════════════════════════════════
+    Header(tE,"NEON ESP  •  Tầm Xa",1)
+    Toggle(tE,"Bật Neon ESP",false,function(v) Cfg.ESP.On=v; ForceRecalc() end,2)
+    Toggle(tE,"Mờ Theo Khoảng Cách",true,function(v) Cfg.ESP.Fade=v end,3)
+    Slider(tE,"Độ Trong Suốt ESP",0,1,0.25,2,function(v) Cfg.ESP.Trans=v end,4)
+    Slider(tE,"Khoảng Cách Gần (rõ)",5,300,50,0,function(v) Cfg.ESP.NearD=v end,5)
+    Slider(tE,"Khoảng Cách Xa (mờ)",100,2500,900,0,function(v) Cfg.ESP.FarD=v end,6)
+
+    Header(tE,"THÀNH PHẦN HIỂN THỊ",10)
+    SubTgl(tE,"🔷  Highlight Xuyên Tường",true,function(v) Cfg.ESP.HL=v end,11,C.accent2)
+    SubTgl(tE,"👤  Tên + Điểm Đe Dọa",true,function(v) Cfg.ESP.Name=v end,12,C.green)
+    SubTgl(tE,"📍  Khoảng Cách (studs)",true,function(v) Cfg.ESP.Dist=v end,13,C.orange)
+    SubTgl(tE,"❤  Máu + Thanh HP",true,function(v) Cfg.ESP.HP=v end,14,Color3.fromRGB(255,80,160))
+    SubTgl(tE,"🔫  Vũ Khí Đang Cầm",true,function(v) Cfg.ESP.Wpn=v end,15,Color3.fromRGB(120,255,80))
+    SubTgl(tE,"⚠  Lý Do Đe Dọa",true,function(v) Cfg.ESP.Threat=v end,16,C.orange)
+    SubTgl(tE,"⚡  Trạng Thái Hitbox",true,function(v) Cfg.ESP.Status=v end,17,C.accent2)
+
+    -- ═══ NÚT NỔI — Sao Vàng ═══
+    local Fl=Instance.new("TextButton",Scr)
+    Fl.Size=UDim2.new(0,48,0,48); Fl.Position=UDim2.new(0,10,0.42,0)
+    Fl.BackgroundColor3=Color3.fromRGB(150,25,20); Fl.Text="★"
+    Fl.TextColor3=C.gold; Fl.Font=Enum.Font.GothamBold; Fl.TextSize=22
+    Fl.BorderSizePixel=0; Fl.ZIndex=20
+    Instance.new("UICorner",Fl).CornerRadius=UDim.new(1,0)
+    local fSt=Instance.new("UIStroke",Fl); fSt.Color=C.gold; fSt.Thickness=2
+
+    -- Hiệu ứng nhấp nháy sao vàng
+    task.spawn(function()
+        while Fl.Parent do
+            Tw(fSt,{Color=Color3.fromRGB(255,240,100)},TweenInfo.new(1,Enum.EasingStyle.Sine))
+            Tw(Fl,{TextColor3=Color3.fromRGB(255,240,100)},TweenInfo.new(1,Enum.EasingStyle.Sine))
+            task.wait(1)
+            Tw(fSt,{Color=Color3.fromRGB(200,150,0)},TweenInfo.new(1,Enum.EasingStyle.Sine))
+            Tw(Fl,{TextColor3=Color3.fromRGB(200,150,0)},TweenInfo.new(1,Enum.EasingStyle.Sine))
+            task.wait(1)
+        end
+    end)
+
+    local fd,fds,fps=false,nil,nil
+    Fl.InputBegan:Connect(function(i)
+        if i.UserInputType==Enum.UserInputType.MouseButton1 or i.UserInputType==Enum.UserInputType.Touch then
+            fd=true; fds=i.Position; fps=Fl.Position end end)
+    Fl.InputChanged:Connect(function(i)
+        if fd and (i.UserInputType==Enum.UserInputType.MouseMovement or i.UserInputType==Enum.UserInputType.Touch) then
+            local d=i.Position-fds
+            Fl.Position=UDim2.new(fps.X.Scale,fps.X.Offset+d.X,fps.Y.Scale,fps.Y.Offset+d.Y) end end)
+    Fl.InputEnded:Connect(function(i)
+        if i.UserInputType==Enum.UserInputType.MouseButton1 or i.UserInputType==Enum.UserInputType.Touch then
+            if fds then local d=i.Position-fds
+                if math.abs(d.X)<6 and math.abs(d.Y)<6 then
+                    if Main.Visible then
+                        Tw(Main,{Size=UDim2.new(0,480,0,0)},TI_M)
+                        task.delay(0.35,function() Main.Visible=false; Main.Size=UDim2.new(0,480,0,560) end)
+                    else Main.Size=UDim2.new(0,480,0,0); Main.Visible=true
+                        Tw(Main,{Size=UDim2.new(0,480,0,560)},TI_S) end
+                end
+            end; fd=false end end)
+
+    table.insert(Conns, UIS.InputBegan:Connect(function(i,gp)
+        if gp then return end
+        if i.KeyCode==Enum.KeyCode.RightControl or i.KeyCode==Enum.KeyCode.F6 then
+            Main.Visible=not Main.Visible end
+    end))
+
+    return SBL
+end
+
+local StatusLabel = BuildUI()
+
+-----------------------------------------------------------------------
+-- MAIN LOOP
+-----------------------------------------------------------------------
+local heartbeat
+heartbeat = RS.Heartbeat:Connect(function()
+    local now=tick()
+    TickShadows()
+    local players=Players:GetPlayers()
+    local count=#players; local targetCount=0; local updated=0
+    for i=1,count do
+        local idx=((StaggerI+i-1)%count)+1
+        local p=players[idx]; if p==LP then continue end
+        local pd=UpdatePD(p,now)
+        if not pd.alive then HideVis(p.UserId); continue end
+        if pd.updated then
+            ApplyHB(p,pd); UpdHBV(p,pd); UpdESP(p,pd)
+            updated=updated+1
+        end
+        if pd.target then targetCount=targetCount+1 end
+        if updated>=5 then break end
+    end
+    StaggerI=(StaggerI+5)%math.max(count,1)
+    if StatusLabel and StatusLabel.Parent then
+        StatusLabel.Text=string.format("🇻🇳  %s %s • %s • Mục tiêu: %d • Người chơi: %d",
+            Cfg.HB.On and "HB" or "", Cfg.ESP.On and "ESP" or "",
+            Cfg.TargetAll and "TẤT CẢ" or "TEAM", targetCount, count-1)
+        StatusLabel.TextColor3=targetCount>0 and C.gold or C.dim
+    end
+end)
+table.insert(Conns, heartbeat)
+
+_G._FlowKill = function()
+    for _,c in ipairs(Conns) do pcall(function() c:Disconnect() end) end; Conns={}
+    for _,p in ipairs(Players:GetPlayers()) do if p~=LP then FullReset(p) end end
+    if VR and VR.Parent then VR:Destroy() end
+    local gui=CoreGui:FindFirstChild("Flow_V85"); if gui then gui:Destroy() end
+end
+
+print("═══════════════════════════════════════════")
+print("  🇻🇳  FLOW v85 — RỒNG THIÊNG  🇻🇳")
+print("  Tự hào sản phẩm Việt Nam")
+print("  F6 / RCtrl = mở menu  •  ★ = kéo + bấm")
+print("═══════════════════════════════════════════")
